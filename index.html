@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kishu 💖 special Valentine</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard', cursive, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ffb6c1 0%, #ff9eb5 40%, #ffe4e1 100%);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* falling hearts layer */
+        #hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 1.8rem;
+            opacity: 0.7;
+            user-select: none;
+            color: #ff3366;
+            animation: floatDown linear infinite;
+            filter: drop-shadow(0 4px 6px rgba(255, 80, 120, 0.3));
+        }
+
+        @keyframes floatDown {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(20deg); opacity: 0.1; }
+        }
+
+        /* main card */
+        .valentine-card {
+            background: rgba(255, 250, 240, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 30px 50px rgba(220, 20, 60, 0.25), 0 10px 30px rgba(255, 192, 203, 0.6);
+            width: 90%;
+            max-width: 600px;
+            padding: 2rem 1.8rem 2.5rem;
+            border: 3px solid white;
+            outline: 4px solid #ffb3c6;
+            text-align: center;
+            z-index: 20;
+            margin: 30px auto;
+            transition: 0.3s;
+        }
+
+        /* POP UP initial (big greeting) */
+        .popup-greeting {
+            background: #ff4d6d;
+            color: white;
+            font-size: 2.2rem;
+            padding: 1rem 1.8rem;
+            border-radius: 100px;
+            display: inline-block;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 0 #a13046, 0 15px 25px hotpink;
+            transform: rotate(-2deg);
+            border: 3px solid #fff0f3;
+            letter-spacing: 2px;
+        }
+
+        .living-emoji-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 3.5rem;
+            margin: 20px 0 10px;
+            filter: drop-shadow(0 8px 10px #ffb0bb);
+        }
+
+        .living-emoji-row span {
+            display: inline-block;
+            animation: bounceLove 2.2s infinite ease-in-out;
+            transform-origin: center;
+            cursor: default;
+            transition: 0.2s;
+        }
+
+        .living-emoji-row span:nth-child(2) { animation-delay: 0.3s; }
+        .living-emoji-row span:nth-child(3) { animation-delay: 0.6s; }
+        .living-emoji-row span:nth-child(4) { animation-delay: 0.9s; }
+        .living-emoji-row span:nth-child(5) { animation-delay: 0.2s; }
+        .living-emoji-row span:nth-child(6) { animation-delay: 0.7s; }
+        .living-emoji-row span:nth-child(7) { animation-delay: 0.4s; }
+
+        @keyframes bounceLove {
+            0% { transform: translateY(0) scale(1); }
+            40% { transform: translateY(-18px) scale(1.2); }
+            70% { transform: translateY(5px) scale(1.05); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        /* cute message under living emoji */
+        .cute-line {
+            font-size: 1.7rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50px;
+            padding: 5px 20px;
+            display: inline-block;
+            margin: 20px 0 20px;
+            color: #c9184a;
+            font-weight: bold;
+            border: 3px dotted #ff8fa3;
+        }
+
+        /* two big buttons */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin: 30px 0 15px;
+        }
+
+        .love-btn {
+            background: #ffb3c6;
+            border: none;
+            padding: 16px 20px;
+            font-size: 2rem;
+            font-weight: bold;
+            border-radius: 60px;
+            color: #590d22;
+            box-shadow: 0 8px 0 #a4133c, 0 12px 20px rgba(255, 105, 180, 0.4);
+            transition: 0.08s linear;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            border: 3px solid white;
+            letter-spacing: 1px;
+        }
+
+        .love-btn:active {
+            transform: translateY(7px);
+            box-shadow: 0 2px 0 #a4133c, 0 12px 20px #ffb6c1;
+        }
+
+        .secret-btn {
+            background: #ffe5b4;
+            box-shadow: 0 8px 0 #b38b5a, 0 12px 20px #f7c59f;
+            color: #5e2e1c;
+        }
+
+        /* message box */
+        .message-box {
+            background: #fff0f5;
+            border-radius: 50px;
+            padding: 1.5rem;
+            margin: 30px 0 20px;
+            border: 6px double #ffb5b5;
+            font-size: 1.9rem;
+            word-break: break-word;
+            box-shadow: inset 0 0 25px #ffd9df, 0 10px 20px #fba0a0;
+            color: #9d174d;
+            font-weight: 500;
+            display: none;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .message-box.show-message {
+            display: block;
+        }
+
+        .secret-message {
+            background: #f3d9e1;
+            border: 6px dashed #ff66b2;
+            font-size: 2.1rem;
+            font-weight: bold;
+            color: #b8005c;
+        }
+
+        .question-mark {
+            font-size: 2rem;
+            background: #ffe6f0;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px auto 0;
+            border: 4px solid white;
+        }
+
+        .footer-extra {
+            font-size: 1.4rem;
+            color: #970c3a;
+            margin: 20px 0 0;
+            background: rgba(255,255,240,0.6);
+            border-radius: 40px;
+            padding: 10px;
+        }
+
+        .footer-extra span {
+            font-size: 2rem;
+            margin: 0 3px;
+        }
+
+        /* kawaii background additions */
+        .cute-floaties {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            font-size: 2.5rem;
+            opacity: 0.5;
+            z-index: 0;
+            rotate: -5deg;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- falling hearts container -->
+    <div id="hearts-container"></div>
+
+    <!-- main Valentine card -->
+    <main class="valentine-card">
+
+        <!-- 1. POP UP at start (HAPPY VALENTINE'S) -->
+        <div class="popup-greeting" id="greetingPopup">
+            💝 HAPPY VALENTINE'S DAY! 💝
+        </div>
+
+        <!-- 2. LIVING EMOJI section -->
+        <div class="living-emoji-row">
+            <span>🥰</span>
+            <span>😘</span>
+            <span>💖</span>
+            <span>🌸</span>
+            <span>💌</span>
+            <span>🫶</span>
+            <span>✨</span>
+        </div>
+        <div class="cute-line">
+            ⭐ you look extra cute today ⭐
+        </div>
+
+        <!-- 3. see kishu's message option -->
+        <div class="action-buttons">
+            <button class="love-btn" id="kishuMessageBtn">
+                <span>💞</span> see kishu's message <span>💞</span>
+            </button>
+            <!-- 4. secret message option -->
+            <button class="love-btn secret-btn" id="secretMessageBtn">
+                <span>🔐</span> secret message <span>💋</span>
+            </button>
+        </div>
+
+        <!-- this is where messages appear (toggle) -->
+        <div id="messageDisplay" class="message-box">
+            <!-- dynamic message -->
+        </div>
+
+        <!-- Wanna be my valentine? with clickable hearts + yes/no vibe (but all hearts) -->
+        <div style="margin: 30px 0 15px;">
+            <div style="font-size: 2.8rem; color:#c44569; background: #ffe9f0; border-radius: 50px; padding: 10px 5px; border: 4px solid white;">
+                💓 Wanna be my Valentine? 💓
+            </div>
+            <div style="display: flex; justify-content: center; gap: 30px; margin: 15px 0 5px; font-size: 3rem;">
+                <span style="cursor: pointer; transition: 0.2s;" onclick="createHeartExplosion()" title="YES!">🥺👉👈💖</span>
+                <span style="cursor: pointer; transition: 0.2s;" onclick="createHeartExplosion()" title="Obviously yes!">😍💘</span>
+            </div>
+            <div style="font-size: 1.5rem; color: #9e4244;">(click any, hearts will fall even more!)</div>
+        </div>
+
+        <!-- extra falling hearts reminder -->
+        <div class="footer-extra">
+            <span>❤️‍🔥</span> hearts falling everywhere <span>❤️‍🔥</span>
+        </div>
+    </main>
+
+    <script>
+        (function() {
+            // ========== HEARTS FALLING ENGINE ==========
+            const heartsContainer = document.getElementById('hearts-container');
+            const HEART_SYMBOLS = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🩷', '💖', '💗', '💓', '💞', '💕', '❣️', '♥️'];
+
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                // random heart symbol
+                heart.innerHTML = HEART_SYMBOLS[Math.floor(Math.random() * HEART_SYMBOLS.length)];
+                // random size between 1.2rem and 3rem
+                const size = 1.2 + Math.random() * 2.2;
+                heart.style.fontSize = size + 'rem';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (4 + Math.random() * 7) + 's';
+                heart.style.opacity = 0.4 + Math.random() * 0.5;
+                heart.style.transform = `rotate(${Math.random() * 30 - 15}deg)`;
+                heartsContainer.appendChild(heart);
+
+                // remove heart after animation ends
+                setTimeout(() => {
+                    if (heart && heart.remove) heart.remove();
+                }, 11000);
+            }
+
+            // initial heavy hearts
+            for (let i = 0; i < 35; i++) {
+                setTimeout(() => createHeart(), i * 80);
+            }
+
+            // continuous hearts
+            setInterval(createHeart, 280);
+
+            // ========== POP UP INITIAL (just stays visible) ==========
+            // already there in html, but we can add a little bounce attention
+            const popup = document.getElementById('greetingPopup');
+            popup.style.animation = 'bounceLove 1.5s 2';
+            setTimeout(() => popup.style.animation = '', 3000);
+
+            // ========== MESSAGE LOGIC ==========
+            const kishuBtn = document.getElementById('kishuMessageBtn');
+            const secretBtn = document.getElementById('secretMessageBtn');
+            const displayBox = document.getElementById('messageDisplay');
+
+            // exact messages
+            const kishuMessage = `At last Feb I didn't even knew about u 💔 and in this feb you are my lifee 💖✨`;
+            const secretMessage = `Wanna be my valentine? 🥺 ... ans all hearts fallinga and all background u which u look cute 🌸💫`;
+
+            function showMessage(text, isSecret = false) {
+                displayBox.textContent = text;
+                displayBox.classList.add('show-message');
+                if (isSecret) {
+                    displayBox.classList.add('secret-message');
+                } else {
+                    displayBox.classList.remove('secret-message');
+                }
+                // tiny heart burst when message appears
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => createHeart(), i * 30);
+                }
+            }
+
+            kishuBtn.addEventListener('click', () => {
+                showMessage(kishuMessage, false);
+            });
+
+            secretBtn.addEventListener('click', () => {
+                showMessage(secretMessage, true);
+            });
+
+            // Optionally show first message as demo? But we let user click.
+            // but you said: "after that see kishu's message option and after that in that message ..."
+            // so by default nothing, user clicks.
+
+            // ========== "Wanna be my valentine?" hearts explosion ==========
+            window.createHeartExplosion = function() {
+                // burst tons of hearts
+                for (let i = 0; i < 25; i++) {
+                    setTimeout(() => {
+                        createHeart();
+                    }, i * 20);
+                }
+                // additionally create cute popup message "yay!"
+                const tempMsg = document.createElement('div');
+                tempMsg.textContent = '💞 yay!! 💞';
+                tempMsg.style.position = 'fixed';
+                tempMsg.style.bottom = '30px';
+                tempMsg.style.right = '30px';
+                tempMsg.style.background = '#ffd9df';
+                tempMsg.style.padding = '12px 25px';
+                tempMsg.style.borderRadius = '40px';
+                tempMsg.style.fontSize = '2rem';
+                tempMsg.style.fontWeight = 'bold';
+                tempMsg.style.zIndex = '200';
+                tempMsg.style.boxShadow = '0 0 30px hotpink';
+                tempMsg.style.border = '4px solid white';
+                document.body.appendChild(tempMsg);
+                setTimeout(() => tempMsg.remove(), 1800);
+            };
+
+            // also call createHeartExplosion when secret message appears? not necessary but could be fun: 
+            // but we will just leave manual click.
+
+            // additionally we want background to be cute, we can add some floating items
+            const floatingCute = document.createElement('div');
+            floatingCute.className = 'cute-floaties';
+            floatingCute.innerHTML = '🌸 🐻‍❄️ 💕 🍰';
+            document.body.appendChild(floatingCute);
+        })();
+    </script>
+
+    <!-- small style for heart clickable -->
+    <style>
+        #messageDisplay {
+            transition: 0.2s;
+            font-size: 2rem;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        .secret-message {
+            background: #ffe4ed;
+            border-color: #ff2288;
+            color: #b2004c;
+        }
+        [onclick] {
+            cursor: pointer;
+            filter: drop-shadow(0 6px 6px #ffacc7);
+        }
+        [onclick]:hover {
+            transform: scale(1.1);
+        }
+        /* mobile fit */
+        @media (max-width: 450px) {
+            .popup-greeting { font-size: 1.6rem; }
+            .love-btn { font-size: 1.6rem; }
+        }
+        /* extra living emoji love */
+        .living-emoji-row span:hover {
+            animation: bounceLove 0.8s infinite;
+            transform: scale(1.3);
+        }
+        /* hearts container layer no pointer */
+        #hearts-container {
+            pointer-events: none;
+        }
+        body {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><path fill="%23ff5a7c" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') 12 12, auto;
+        }
+    </style>
+</body>
+</html>
